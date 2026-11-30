@@ -1,0 +1,441 @@
+#EXTM3U x-tvg-url="https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz" url-tvg="https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz"
+#EXTINF:-1 group-title="France MAJ" tvg-chno="1" tvg-id="IDF1.fr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/20_Minutes_TV_IDF_logo_%282023%29.png/960px-20_Minutes_TV_IDF_logo_%282023%29.png",20 Minutes TV
+https://live-20minutestv.digiteka.com/1961167769/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="2" tvg-id="6ter.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~ceee54072118570a.png/480x480/quality/100/6ter.png",6ter
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="3",ADN TV+
+https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="4",Africa 24
+https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="5",Africa 24 Sport
+https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="6",Africanews French
+https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="7",Alpe d’Huez TV
+https://edge13.vedge.infomaniak.com/livecast/ik:adhtv/manifest.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="8",Antenne Réunion
+https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8?location=ZEOP01
+#EXTINF:-1 group-title="France MAJ" tvg-chno="9" tvg-id="Arte.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~d6bb7624abff43ac.png/480x480/quality/100/arte.png",arte
+http://5.180.164.197:8080/ARTEFR/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="10",Brionnais TV
+https://stream2.mandarine.media/brionnaistv/brionnaistv/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="11" tvg-id="CStar.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~9583d8a6fa9d6ade.png/480x480/quality/100/cstar.png",C Star
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="12",Cannes Lérins TV
+https://vdo2.pro-fhi.net:3628/live/uppodsfqlive.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="13",DBM TV
+https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="14" tvg-id="Europe1TV.fr",Europe 1 TV
+https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/misc/europe-1-tv-dm.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="15",Evandis Gospel TV
+https://evandis.streamakaci.tv/str_evandis_evandis/str_evandis_multi/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="16" tvg-id="France2.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~606394a5b095653a.png/480x480/quality/100/france-2.png",France 2
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_2/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="17" tvg-id="France3.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~61eebbb6e38360ae.png/480x480/quality/100/france-3.png",France 3
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="18" tvg-id="France3CotedAzur.fr",France 3 Cote d'Azur
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3_nice/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="19" tvg-id="France3Lorraine.fr",France 3 Lorraine
+http://5.180.164.197:8080/FRANCE3/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="20" tvg-id="France4.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~e02946cfb82e5310.png/480x480/quality/100/france-4.png",France 4
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_4/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="21" tvg-id="France5.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~5f611b705ca3f017.png/480x480/quality/100/france-5.png",France 5
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_5/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="22",Francophonie24
+https://5421175365ea3.streamlock.net/live/smil:switch.smil/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="23" tvg-id="Gulli.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~059a8175b83117fd.png/480x480/quality/100/gulli.png",Gulli
+http://99.27.51.147:8080/Gulli/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="24" tvg-id="ILTV.fr",ILTV
+https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="25",Le Figaro IDF
+https://figarotv-live.freecaster.com/live/freecaster/figarotv.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="26" tvg-id="LEquipe21.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~060edf53b072af43.png/480x480/quality/100/l-equipe.png",L'Equipe
+https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="27",Littoral FM
+https://live.creacast.com/littoralfm-ch1/stream/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="28" tvg-id="M6.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~46c2dbade9ac9fed.png/480x480/quality/100/m6.png",M6
+http://99.27.51.147:8080/M6/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="29" tvg-id="M6Music.fr",M6 Music
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/m6_music_hits/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="30",MDL
+http://tv.mondeduloisir.fr:1935/tixtv/smil:web.smil/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="31",Monte Carlo Digital Television
+https://fl718492-exthls-p1.flovp.com/fl718492/live/live.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="32" tvg-id="MTV.fr",MTV
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="33" tvg-id="NOVO19.fr",NOVO19
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/novo_19/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="34",P2M TV
+https://vdo2.pro-fhi.net:3207/stream/play.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="35" tvg-id="ParisPremiere.fr",Paris Premiere
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/paris_premiere/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="36" tvg-id="RMCDecouverte.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~a95c9fa646201300.png/480x480/quality/100/rmc-decouverte.png",RMC Decouverte
+https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="37" tvg-id="Cherie25.fr",RMC Life
+https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="38" tvg-id="Numero23.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~56b83775344955b8.png/480x480/quality/100/rmc-story.png",RMC Story
+https://d15aro46bnpfm8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fqkqiax1078up/RMC_Story_FR.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="39" tvg-id="T18.fr",T18
+https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/t18/t18-dm.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="40" tvg-id="TF1.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~f2b6de26acc4dc3e.png/480x480/quality/100/tf1.png",TF1
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="41" tvg-id="TF1SeriesFilms.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~3104ccb3015a8669.png/480x480/quality/100/tf1-series-films.png",TF1 Series Films
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1_series_films/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="42" tvg-id="NT1.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~71e551462d6114e5.png/480x480/quality/100/tfx.png",TFX
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tfx/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="43" tvg-id="TMC.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~b2c9618d914140d0.png/480x480/quality/100/tmc.png",TMC
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tmc_fr/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="44",TV Alsace
+http://194.163.157.137:8080/hls/radioalsace.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="45",TV Breizh
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tv_breizh/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="46",TV Mulhouse
+http://194.163.157.137:8080/hls/radiomulhouse.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="47",TV3V
+https://tv3v.live-kd.com/live/tv3v/livestream/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="48",TV5Monde Africa
+http://5.9.121.178/tv5monde/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="49",TV5MONDE Chefs
+https://tvf-tv5ch.otteravision.com/tvf/tv5ch/tv5ch.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="50",TV5Monde Europe
+http://5.180.164.197:8080/TV5MONDE/index.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="51",TV5Monde France Belgique Suisse Monaco
+https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/variant.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="52",TV5Monde Style
+https://ott.tv5monde.com/Content/HLS/Live/channel(style1)/variant.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="53" tvg-id="TV78.fr",TV78
+https://streamtv.cdn.dvmr.fr/TV78/ngrp:tv78.stream_all/master.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="54",TVR (Bretagne)
+https://streamtv.cdn.dvmr.fr/TVR/ngrp:tvr.stream_all/master.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="55",ViàMatélé
+https://5dd226f8f01e8.streamlock.net/via-matele-live/matelelive_1080/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="56",viàMoselleTV
+https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="57",viàTéléPaese
+https://srv.webtvmanager.fr:3970/live/viatelepaeselive.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="58" tvg-id="W9.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~15acfc705e2d4dd8.png/480x480/quality/100/w9.png",W9
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/w9_fr/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="59",zenith
+https://live.azenagroup.com/zenith/index.ll.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="60" tvg-logo="https://i.imgur.com/PJYTfHi.png",2M
+http://185.9.2.18/chid_218/index.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="61" tvg-id="2MMonde.fr" tvg-logo="https://i.imgur.com/MvpntzA.png",2M Monde HD
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="62" tvg-logo="https://i.imgur.com/MvpntzA.png",2M Monde +1
+https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="63" tvg-logo="https://i.imgur.com/7GaahYh.png",Al Maghribia
+http://185.9.2.18/chid_205/index.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="64" tvg-logo="https://i.imgur.com/XjzK3gZ.png",Arryadia
+http://149.100.11.252:8000/play/a065/index.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="65" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_Logo_chada_tv_2ee1412d38.png",Chada TV
+https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="66" tvg-logo="https://i.imgur.com/3YsZPY6.jpeg",Medi 1 TV Arabic
+https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="67" tvg-logo="https://i.imgur.com/F5OFQsp.jpeg",Medi 1 TV Maghreb
+https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="68" tvg-logo="https://i.imgur.com/a20DHnj.png",Medi1TV Afrique
+https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8
+#EXTINF:-1 group-title="Maroc" tvg-chno="69",StoryChannel TV
+https://136044159.r.cdnsun.net/storychannel.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="70" tvg-id="BFMTV.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~9048e02338fb1134.png/480x480/quality/100/bfmtv.png",BFM TV
+https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="71" tvg-id="BFM2.fr",BFM2
+https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-scp7wda722jph/BFM2_FR.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="72" tvg-id="CNews.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~952ec4ae63b20c1b.png/480x480/quality/100/cnews.png",CNews
+https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="73",CNEWS PRIME
+https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="74" tvg-id="Euronews.fr",Euronews French
+https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="75" tvg-id="France24.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~afbbeba076c073d9.png/480x480/quality/100/france-24.png",France 24
+https://freem3u.xyz/api/live/play.m3u8?vid=10007
+#EXTINF:-1 group-title="NEWS" tvg-chno="76" tvg-id="FranceInfo.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~367eff2d23ab1357.png/480x480/quality/100/franceinfo.png",Franceinfo
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_info/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="77" tvg-id="LCI.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~1314d39cfeea2a5c.png/480x480/quality/100/lci-la-chaine-info.png",LCI
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/lci/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="78" tvg-id="LaChaineParlementaire.fr",LCP
+https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/lcp/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="79" tvg-id="TV5MondeInfo.fr",TV5Monde Info
+http://91.235.255.32:8001/1:0:1:2CA:14B4:13E:820000:0:0:0
+#EXTINF:-1 group-title="NEWS" tvg-chno="80" tvg-logo="https://i.imgur.com/7bRVpnu.png",Al Jazeera
+https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="81" tvg-logo="https://i.imgur.com/DfJI4t5.png",Al Jazeera Mubasher
+https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="82" tvg-logo="https://i.imgur.com/NXFkYFj.png",Al Arabiya
+https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="83",Al Hadath
+https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="84",Sky News Arabia
+https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="85",France 24 Arabic
+https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="86",DW Arabic
+https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="87",Al Ghad
+https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="88",Asharq News
+https://live-news.asharq.com/asharq.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="89",Al Araby
+https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="90" tvg-logo="https://upload.wikimedia.org/wikipedia/ms/thumb/f/f2/Aljazeera_eng.svg/500px-Aljazeera_eng.svg.png",Al Jazeera English
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="91",BBC News
+http://45.153.96.44:8001
+#EXTINF:-1 group-title="NEWS" tvg-chno="92",DW English
+https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="93",Euronews English
+https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="94",France 24 English
+https://freem3u.xyz/api/live/play.m3u8?vid=96
+#EXTINF:-1 group-title="NEWS" tvg-chno="95",Bloomberg TV
+http://23.237.104.106:8080/USA_BLOOMBERG/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="96",NBC News Now
+https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003
+#EXTINF:-1 group-title="NEWS" tvg-chno="97",PBS
+http://185.19.191.2:8090/PBS/index.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="98" tvg-logo="https://i.imgur.com/dfxefQw.png",CNN International
+https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="99",Animaux
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/animaux/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="100",Crime District
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="101",Francophonie24
+https://5421175365ea3.streamlock.net/live/smil:switch.smil/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="102" tvg-id="Histoire.fr",Histoire TV
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/histoire/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="103",Investigation Discovery
+http://192.99.186.30/stream/81/index.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="104" tvg-id="RMCDecouverte.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~a95c9fa646201300.png/480x480/quality/100/rmc-decouverte.png",RMC Decouverte
+https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="105" tvg-id="ScienceEtVieTV.fr",Science & Vie TV
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/science_et_vie/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="106",Toute l'Histoire
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="107",Ushuaia TV
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ushuaia/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="108" tvg-logo="https://i.imgur.com/Hoc3cfO.png",Al Arabiya Programs
+https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="109" tvg-logo="https://i.imgur.com/5dNJlLo.png",Al Jazeera Documentary
+https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="110",Asharq Discovery
+https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="111",Asharq Documentary
+https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="112" tvg-logo="https://i.imgur.com/pHpFGeg.png",Ch4Teen Documentary
+https://ch14.tv/live/ch4teendoc/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="113",Karbala Documentary
+https://ktvlive.online/stream/hls/ch3.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="114",MBC+ Drama
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="115",MBC Drama
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="116",MBC Masr Drama
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="117",TRT Arabi
+https://tv-trtarabi.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="118",Jordan Drama
+https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="119",Lana TV
+https://cdn.streamlane.tv/hls/ltv/master.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="120",Action
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/action/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="121",Cine+ Classic
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027
+#EXTINF:-1 group-title="Films & Series" tvg-chno="122",Cine+ Frisson
+http://99.27.51.147:8080/CineFrisson/index.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="123",Sony One Blacklist
+https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="124",Sony One Favoris
+https://49d735318d6b4c30a24a7997ea594e1b.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-820-FR-SONYONEFAVORIS-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="125",Sony One Hits Action
+https://5098a8b860504a3690fd2e7c0a18d68f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-817-FR-SONYONEHITSACTION-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="126",Sony One Hits Comedie
+https://7aa9671895264ec9a384dfed1b992171.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-818-FR-SONYONEHITSCOMDIE-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="127",Aflam
+https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="128",Bab Al Hara
+https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="129",Maraya
+https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="130",MBC Bollywood
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="131",Mix Hollywood
+https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="132",Movies Action
+https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="133",Movies Thriller
+https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="134",OSN Movies Action
+http://116.90.120.151:8000/play/a0ax/index.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="135",Rotana Cinema KSA
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="136" tvg-id="13eRue.fr",13eme Rue
+http://192.99.186.30/stream/251/index.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="137",AB1
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ab1/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="138" tvg-id="CanalPlus.fr",Canal+
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F4177424223ffc540a587de
+#EXTINF:-1 group-title="Divertissement" tvg-chno="139",Discovery Channel
+http://192.99.186.30/stream/68/index.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="140" tvg-id="Syfy.fr",SciFi
+http://192.99.186.30/stream/250/index.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="141",Fujairah TV
+https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="142",Hya TV
+https://freem3u.xyz/api/live/play.m3u8?vid=187
+#EXTINF:-1 group-title="Divertissement" tvg-chno="143",Kurdsat
+https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="144",MBC 4
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="145",MBC Persia
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-persia/818ee8e4b592dc497608f066d825bfb4/index.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="146",NTV UAE HD
+https://stream.logichost.in/NTV/live/chunklist_w833817414.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="147",Ritmu TV
+https://659605a54e9a6.streamlock.net:8443/live/livestream/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="148" tvg-id="CanalPlusSport.fr",Canal+ Sport
+http://tv.streambox.fr/live/testlivestream/testlivestream/31.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="149" tvg-id="Equidia.fr",Equidia
+https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/equidia/live2.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="150",Eurosport
+http://103.253.74.210:7070/stream/122/index.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="151" tvg-id="Eurosport1.fr",Eurosport 1
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="152" tvg-id="Eurosport2.fr",Eurosport 2
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="153" tvg-id="GolfPlus.fr",Golf +
+http://tv.streambox.fr/live/testlivestream/testlivestream/49.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="154",Trace Sport Stars
+https://stream8.cinerama.uz/1274/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="155",Al Iraqia Sport
+https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="156",El-Heddaf TV
+https://live.elheddaftv.com:8081/elheddaftv/index.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="157",Jordan Sport
+https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="158",KTV Sport
+https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="159",KTV Sport Plus
+https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="160",Prime
+https://cdn.bestream.io/prime/prime.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="161",Sharjah Sports
+https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="162",beIN Sports 1
+https://vg162.adcdsd123321.shop/7.m3u8
+#EXTINF:-1 group-title="Romance" tvg-chno="163",GREAT! Romance (EN)
+https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8
+#EXTINF:-1 group-title="Romance" tvg-chno="164",Hallmark Movies & More (EN)
+https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
+#EXTINF:-1 group-title="Romance" tvg-chno="165",Heartland (EN)
+https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8
+#EXTINF:-1 group-title="Romance" tvg-chno="166",Lifetime (EN)
+https://tvsen7.aynascope.net/lifetime/index.m3u8
+#EXTINF:-1 group-title="Anglais" tvg-chno="167",English Club TV (cours d'anglais)
+https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Anglais" tvg-chno="168",CBeebies (enfants, anglais simple)
+https://cdn.stmify.com/bbc/stream/CBEEBIES/hevc_iptv_mse_v0.mpd
+#EXTINF:-1 group-title="Anglais" tvg-chno="169",CBBC (enfants/ados)
+https://cdn.stmify.com/bbc/stream/CBBC/hevc_iptv_mse_v0.mpd
+#EXTINF:-1 group-title="Anglais" tvg-chno="170",PBS Kids (anglais US)
+https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8
+#EXTINF:-1 group-title="Anglais" tvg-chno="171",VOA TV Africa (actu, anglais clair)
+https://voa-ingest.akamaized.net/hls/live/2033874/tvmc06/playlist.m3u8
+#EXTINF:-1 tvg-id="TVMonaco.mc" group-title="France MAJ" tvg-chno="172",TVMonaco
+https://production-fast-mcrtv.content.okast.tv/channels/2116dc08-1959-465d-857f-3619daefb66b/b702b2b9-aebd-436c-be69-2118f56f3d86/2024/media.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="173" tvg-id="BFMBusiness.fr",BFM Business
+https://live-cdn-stream-euw1.bfmb.bct.nextradiotv.com/master.m3u8
+#EXTINF:-1 tvg-id="CGTNFrench.cn" group-title="NEWS" tvg-chno="174",CGTN Français
+https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="175" tvg-id="KTO.fr" tvg-logo="https://www.programme-tv.net/imgre/fit/~2~channel~1f0a26a873b15a88.png/480x480/quality/100/kto.png",KTO
+https://live-kto.akamaized.net/hls/live/2033284/KTO/master.m3u8
+#EXTINF:-1 tvg-id="AlAoula.ma" group-title="Maroc" tvg-chno="176" tvg-logo="https://i.imgur.com/nq53d2N.png",Al Aoula
+https://cdn.live.easybroadcast.io/ts_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8
+#EXTINF:-1 tvg-id="Tamazight.ma" group-title="Maroc" tvg-chno="177" tvg-logo="https://freebox.cdn.scw.iliad.fr/552_56201db052.png",Tamazight
+https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/tamazight_tv8_snrt/hls_snrt/index.m3u8
+#EXTINF:-1 tvg-id="Assadissa.ma" group-title="Maroc" tvg-chno="178" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_Assadissa_f8b25de821.png",Assadissa
+https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/assadissa/hls_snrt/index.m3u8
+#EXTINF:-1 tvg-id="Athaqafia.ma" group-title="Maroc" tvg-chno="179" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_Athaqafia_fdc90e055e.png",Athaqafia
+https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arrabiaa/hls_snrt/index.m3u8
+#EXTINF:-1 tvg-id="Laayoune.ma" group-title="Maroc" tvg-chno="180" tvg-logo="https://www.snrt.ma/sites/default/files/2023-04/laayoune.png",Laayoune TV
+https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_aoula_laayoune/hls_snrt/index.m3u8
+#EXTINF:-1 tvg-id="CNBCArabiya.ae" group-title="NEWS" tvg-chno="181",CNBC Arabia
+https://cnbc-live.akamaized.net/cnbc/master.m3u8
+#EXTINF:-1 tvg-id="SharjahTV.ae" group-title="Divertissement" tvg-chno="182",Sharjah TV
+https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="183" tvg-id="TRTWorld.tr",TRT World
+https://tv-trtworld.live.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Anglais" tvg-chno="184" tvg-id="NHKWorldJapan.jp",NHK World Japan
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="185" tvg-id="QatarTelevision.qa",Qatar TV
+https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="186" tvg-id="AlAraby2.qa",Al Araby 2
+https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="187" tvg-id="AlArabiyaBusiness.ae",Al Arabiya Business
+https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="188" tvg-id="AbuDhabiTV.ae",Abu Dhabi TV
+https://admdn2ta.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Divertissement" tvg-chno="189" tvg-id="OmanTV.om",Oman TV
+https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="190" tvg-id="DubaiOne.ae",Dubai One
+http://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Documentaires" tvg-chno="191" tvg-id="WildEarth.za",WildEarth (FHD - test)
+https://wildearth-plex.amagi.tv/masterR1080p.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="192" tvg-id="TV5MondeMaghrebOrient.fr",TV5MONDE Maghreb-Orient
+https://ott.tv5monde.com/Content/HLS/Live/channel(orient)/variant.m3u8
+#EXTINF:-1 group-title="France MAJ" tvg-chno="193" tvg-id="TebeoTV.fr",Tébéo TV (FHD)
+https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8
+#EXTINF:-1 group-title="NEWS" tvg-chno="194" tvg-id="AlMashhad.ae",Al Mashhad (FHD)
+https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8
+#EXTINF:-1 group-title="Series turques" tvg-chno="195" tvg-id="DubaiTV.ae",Dubai TV (FHD)
+https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="196" tvg-id="DubaiSports1.ae",Dubai Sports 1 (FHD)
+https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.smil/index.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="197" tvg-id="DubaiSports3.ae",Dubai Sports 3 (FHD)
+https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="198" tvg-id="DubaiRacing3.ae",Dubai Racing 3 (FHD)
+https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="199" tvg-id="OmanSportsTV.om",Oman Sports TV (FHD)
+https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="200",Ciné Nanar (FR - test)
+https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="201",Ciné Western (FR - test)
+https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="202",Emotion’L (FR - test)
+https://amg00711-zylo-france-zylo-emotional-rakuten-frukp.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-emotional-rakuten/CDN/master.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="203",Scream’In (FR - test)
+https://zylo-screamin-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-screamin-rakuten/CDN/master.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="204",Sony One Séries Comédies (FR - test)
+https://4f2a3e1ff5274297b115cf0f7da1c2cd.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-819-FR-SONYONESRIESCOMDIE-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Films & Series" tvg-chno="205",Sony One Séries Thriller (FR - test)
+https://483a1e90c18641c9a6d27becd41ad892.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-821-FR-SONYONESRIESTHRILLER-LG_FR/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="206" tvg-id="SportenFrance.fr",Sport en France
+https://sp1564435593.mytvchain.info/live/sp1564435593/index.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="207" tvg-id="RedBullTV.at",Red Bull TV
+https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="208" tvg-id="RealMadridTV.es",Real Madrid TV (ES)
+https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="209" tvg-id="RealMadridTVEnglish.es",Real Madrid TV (EN)
+https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="210" tvg-id="AbuDhabiSports1.ae",Abu Dhabi Sports 1
+https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="211" tvg-id="AbuDhabiSports2.ae",Abu Dhabi Sports 2
+https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="212" tvg-id="AlKass1.qa",Al Kass 1
+https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1buoi/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="213" tvg-id="AlKass2.qa",Al Kass 2
+https://alkasmsl4.akamaized.net/hls/live/2003123/alkass2baIzzy/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="214" tvg-id="BahrainSports1.bh",Bahrain Sports 1
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="215" tvg-id="ASpor.tr",A Spor
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="216" tvg-id="HTSpor.tr",HT Spor
+https://ciner-live.daioncdn.net/ht-spor/ht-spor_1080p.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="217" tvg-id="RacingAmerica.us",Racing America
+https://racingamerica-plex.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="218" tvg-id="OutsideTV.us",Outside TV
+https://outsidetv-oando.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="219" tvg-id="FuboSportsNetwork.us",Fubo Sports Network
+https://dai2-xumo.fubo.tv/amagi_hls_data_xumo1212A-fubo/CDN/master.m3u8
+#EXTINF:-1 group-title="Sport" tvg-chno="220" tvg-id="CBSSportsGolazoNetwork.us",CBS Sports Golazo Network
+https://proped3fhg87.airspace-cdn.cbsivideo.com/golazo-live-dai/master/golazo-live-dai.m3u8
