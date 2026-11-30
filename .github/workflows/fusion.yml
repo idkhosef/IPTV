@@ -237,6 +237,32 @@ jobs:
 
           order = ['France','Maroc','Monde arabe','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre']
           result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), france_priority.index(canonical(x[1])) if x[0] == 'France' and canonical(x[1]) in france_priority else len(france_priority), plain(x[1])))
+          # Favoris communs : copies volontaires apres dedoublonnage.
+          favorite_keys = ['tf1','m6','france2','france3','france5','arte','canalplus','tmc','w9','rtl9','lci','cnews','bfmtv','2m','alaoula','medi1tvmaghreb','arryadia','eurosport']
+          favorites = []
+          for key in favorite_keys:
+              match = next((x for x in result if canonical(x[1]) == key), None)
+              if match:
+                  block = re.sub(r'group-title="[^"]*"', 'group-title="Favoris"', match[2], count=1)
+                  block = re.sub(r'(?m)^#EXTGRP:.*
+          Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
+          print('Chaines finales :', len(result))
+          print('Groupes :', dict(Counter(x[0] for x in result)))
+          print('Variantes retirees :', len(rows)-len(result)+len(favorites))
+          PY
+      - name: Publier la playlist
+        run: |
+          git config user.name "IPTV Auto"
+          git config user.email "actions@users.noreply.github.com"
+          git add playlist_finale.m3u
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise a jour automatique IPTV"
+            git push
+          fi
+, '#EXTGRP:Favoris', block)
+                  favorites.append(('Favoris', match[1], block))
+          print('Favoris :', len(favorites))
+          result = favorites + result
           header = perso.splitlines()[0]
           Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
           print('Chaines finales :', len(result))
