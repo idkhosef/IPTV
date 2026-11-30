@@ -203,6 +203,7 @@ jobs:
               g = override(b['title']) or pg or og or ('France' if fr_variants else source_group(b)) or 'France'
               if g == 'Maroc HD': g = 'Maroc'
               if g == 'Francophonie': g = 'France'
+              if g in ('Éducation', 'Religion'): continue
               lines = list(b['lines'])
               if 'group-title="' in lines[0]:
                   lines[0] = re.sub(r'group-title="[^"]*"', lambda m: 'group-title="'+g+'"', lines[0])
@@ -211,7 +212,7 @@ jobs:
               lines = ['#EXTGRP:'+g if l.startswith('#EXTGRP:') else l for l in lines]
               result.append((g, b['title'], '\n'.join(lines)))
 
-          order = ['France','Maroc','Monde arabe','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre','Éducation','Religion']
+          order = ['France','Maroc','Monde arabe','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre']
           result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), plain(x[1])))
           header = perso.splitlines()[0]
           Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
