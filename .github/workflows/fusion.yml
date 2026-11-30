@@ -159,7 +159,25 @@ jobs:
               print('Source', origin, ':', len(extra), 'entrees,', len(kept), 'retenues avant dedoublonnage')
 
           # Regrouper toutes les variantes reliees par un identifiant, un nom ou une URL.
-          rows = official + personal
+          # Exclure les chaines subsahariennes de toutes les sources, chaque jour.
+          # Conserver le Maghreb (dont Mauritanie), le Soudan et les autres regions.
+          excluded_countries = set('ao bj bw bf bi cv cm cf td km cg cd ci dj gq er et ga gm gh gn gw ke ls lr mg mw ml mu mz na ne ng rw st sn sc sl so ss sz tz tg ug zm zw za re yt sh io'.split())
+          excluded_names = ('tv5mondeafrica', 'tv5mondeafrique', 'africa24', 'africanews',
+                            'traceafrica', 'traceafrikora', 'traceivoire', 'traceurbanafrica',
+                            'traceurbansouthernafrica', 'voatvafrica')
+          def excluded(x):
+              ident = attr(x['lines'][0], 'tvg-id').lower()
+              country = re.search(r'\.([a-z]{2})(?:@|$)', ident)
+              return (bool(country and country.group(1) in excluded_countries)
+                      or namekey(x['title']).startswith(excluded_names)
+                      or ident.split('.')[0].startswith(('africa24', 'africanews', 'traceafrica', 'traceafrikora', 'traceivoire'))
+                      or (ident.startswith('traceurban.') and any(t in ident for t in ('@africa', '@southernafrica'))))
+
+          all_rows = official + personal
+          blocked_keys = set().union(*(x['keys'] for x in all_rows if excluded(x)))
+          rows = [x for x in all_rows if not excluded(x)
+                  and not (not attr(x['lines'][0], 'tvg-id') and x['keys'] & blocked_keys)]
+          print('Entrees subsahariennes exclues avant dedoublonnage :', len(all_rows)-len(rows))
           parent = list(range(len(rows)))
           def root(i):
               while parent[i] != i:
