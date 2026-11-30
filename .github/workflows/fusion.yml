@@ -1,4 +1,3 @@
-
 name: Fusion IPTV automatique
 
 on:
@@ -23,119 +22,144 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
-      - name: Fusionner les playlists
+      - name: Fusion et classement
         run: |
           python3 <<'PY'
-          import re
-          import unicodedata
-          import urllib.request
+          import re, unicodedata, urllib.request, os
           from pathlib import Path
+          from collections import Counter
 
-          url = "https://iptv-org.github.io/iptv/countries/fr.m3u"
+          def plain(s):
+              s = unicodedata.normalize('NFKD', s.casefold())
+              return ''.join(c for c in s if not unicodedata.combining(c))
 
-          perso = Path("chaines_fr_ma_hd.m3u").read_text(encoding="utf-8-sig")
-          with urllib.request.urlopen(url, timeout=60) as r:
-              org = r.read().decode("utf-8-sig")
+          def clean(s):
+              return re.sub(r'[^a-z0-9]', '', plain(s))
 
-          def norm(s):
-              s = re.sub(r"\s*\(\d+p\)", "", s)
-              s = unicodedata.normalize("NFKD", s.lower())
-              return re.sub(r"[^a-z0-9]", "", s)
-
-          def attr(line, key):
-              m = re.search(key + r'="([^"]*)"', line)
-              return m.group(1) if m else ""
-
-          def records(data):
-              blocks = re.split(r"(?m)(?=^#EXTINF:)", data)
-              return [b.strip().splitlines() for b in blocks
-                      if b.startswith("#EXTINF:")]
-
-          def keys(b):
-              title = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)',
-                               b[0], maxsplit=1)[-1]
-              return {k for k in [
-                  "id:" + attr(b[0], "tvg-id").lower()
-                  if attr(b[0], "tvg-id") else "",
-                  "name:" + norm(title) if norm(title) else "",
-                  "url:" + b[-1].strip()
-              ] if k}
-
-          categories = {
-              "general": "France",
-              "news": "NEWS",
-              "sports": "Sport",
-              "documentary": "Documentaires",
-              "movies": "Films & Series",
-              "series": "Films & Series",
-              "entertainment": "Divertissement",
-              "music": "Musique",
-              "kids": "Enfants",
-              "animation": "Animation",
-              "education": "Education",
-              "culture": "Culture",
-              "comedy": "Divertissement",
-              "lifestyle": "Art de vivre",
-              "religious": "Religion"
+          aliases = {
+              'scifi': 'syfy',
+              'tv5mondefrancebelgiquesuissemonaco': 'tv5mondefrancebelgiumswitzerlandmonaco',
           }
 
-          personal = records(perso)
-          official = records(org)
+          def namekey(s):
+              s = re.sub(r'\[(?:Geo-blocked|Not 24/7)\]', '', s, flags=re.I)
+              s = re.sub(r'\(FR\s*-\s*test\)', '', s, flags=re.I)
+              s = re.sub(r'\(\s*(?:\d{3,4}[pi]|4K|UHD|FHD|HD|SD)(?:\s*-\s*test)?\s*\)', '', s, flags=re.I)
+              s = re.sub(r'\s+(?:FHD|UHD|HD|SD|4K)\s*$', '', s, flags=re.I)
+              s = re.sub(r'\s*\(France\)\s*$', '', s, flags=re.I)
+              k = clean(s)
+              return aliases.get(k, k)
 
-          if not personal or not official:
-              raise ValueError("Playlist source vide")
+          def attr(line, key):
+              m = re.search(r'\b' + re.escape(key) + r'="([^"]*)"', line)
+              return m.group(1) if m else ''
 
-          groups = {}
-          for b in personal:
-              g = attr(b[0], "group-title")
-              if g.startswith("France"):
-                  g = "France"
-              for k in keys(b):
-                  groups[k] = g
+          def parse(data, source):
+              out = []
+              for b in re.split(r'(?m)(?=^#EXTINF:)', data):
+                  if not b.startswith('#EXTINF:'):
+                      continue
+                  lines = b.strip().splitlines()
+                  url = next((l.strip() for l in lines[1:] if l.strip() and not l.lstrip().startswith('#')), '')
+                  if not url:
+                      continue
+                  title = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', lines[0], maxsplit=1)[-1]
+                  ident = re.sub(r'@(?:SD|HD|FHD|UHD|4K|\d{3,4}[pi])$', '', attr(lines[0], 'tvg-id'), flags=re.I).casefold()
+                  nk = namekey(title)
+                  keys = {'url:' + url}
+                  if ident: keys.add('id:' + ident)
+                  if nk: keys.add('name:' + nk)
+                  res = re.search(r'\((\d{3,4})[pi]\)', title, re.I)
+                  quality = int(res.group(1)) if res else 0
+                  if quality == 1090: quality = 0  # resolution manifestement mal renseignee
+                  out.append(dict(lines=lines, title=title, group=attr(lines[0], 'group-title'), keys=keys, source=source, quality=quality, geo='geo-blocked' in title.lower(), test='test' in title.lower()))
+              return out
 
-          seen = set()
+          categories = {
+              'general': 'France', 'news': 'Actualités', 'news; sports': 'Sport',
+              'sports': 'Sport', 'sport': 'Sport', 'documentary': 'Documentaires & Culture',
+              'documentaires': 'Documentaires & Culture', 'culture': 'Documentaires & Culture',
+              'movies': 'Films & Séries', 'series': 'Films & Séries',
+              'romance': 'Films & Séries', 'films & series': 'Films & Séries',
+              'entertainment': 'Divertissement', 'divertissement': 'Divertissement',
+              'comedy': 'Divertissement', 'music': 'Musique', 'musique': 'Musique',
+              'kids': 'Enfants & Animation', 'animation': 'Enfants & Animation',
+              'enfants': 'Enfants & Animation', 'education': 'Éducation',
+              'lifestyle': 'Art de vivre', 'art de vivre': 'Art de vivre',
+              'religious': 'Religion', 'religion': 'Religion', 'maroc': 'Maroc',
+              'anglais': 'Anglais', 'series turques': 'Séries turques',
+              'actualites': 'Actualités', 'documentaires & culture': 'Documentaires & Culture',
+              'enfants & animation': 'Enfants & Animation',
+              'science': 'Documentaires & Culture', 'legislative': 'Actualités',
+              'business': 'Actualités', 'auto': 'Divertissement',
+              'outdoor': 'Sport', 'relax': 'Art de vivre', 'cooking': 'Art de vivre',
+          }
+
+          def group(g):
+              g = plain(g).strip()
+              if g.startswith('france'): return 'France'
+              return categories.get(g) or categories.get(g.split(';')[0].strip()) or ''
+
+          def override(title):
+              k = namekey(title)
+              if k in {'lequipe','africa24sport','chassepeche'}: return 'Sport' if k != 'chassepeche' else 'Documentaires & Culture'
+              if k.startswith(('africa24','africanews','bfm','cnews','france24','franceinfo','euronews','lci','lefigarotv','lcp','tv5mondeinfo')): return 'Actualités'
+              if k in {'m6music','generationstv','littoralfmtv','mtv','evandisgospeltv'}: return 'Musique'
+              if k in {'gulli','caillou','tivi5monde'}: return 'Enfants & Animation'
+              if k in {'kto'}: return 'Religion'
+              return ''
+
+          perso = Path('chaines_fr_ma_hd.m3u').read_text(encoding='utf-8-sig')
+          if os.environ.get('IPTV_TEST_ORG'):
+              org = Path(os.environ['IPTV_TEST_ORG']).read_text(encoding='utf-8-sig')
+          else:
+              url = 'https://iptv-org.github.io/iptv/countries/fr.m3u'
+              with urllib.request.urlopen(url, timeout=60) as r:
+                  org = r.read().decode('utf-8-sig')
+          personal = parse(perso, 'personal')
+          official = parse(org, 'org')
+          if not perso.startswith('#EXTM3U') or not org.startswith('#EXTM3U') or not personal or not official:
+              raise ValueError('Une source est vide ou invalide; ancienne playlist conservee.')
+
+          # Regrouper toutes les variantes reliees par un identifiant, un nom ou une URL.
+          rows = official + personal
+          parent = list(range(len(rows)))
+          def root(i):
+              while parent[i] != i:
+                  parent[i] = parent[parent[i]]
+                  i = parent[i]
+              return i
+          index = {}
+          for i, b in enumerate(rows):
+              for k in b['keys']:
+                  if k in index: parent[root(i)] = root(index[k])
+                  else: index[k] = i
+          clusters = {}
+          for i, b in enumerate(rows): clusters.setdefault(root(i), []).append(b)
+
           result = []
-
-          for b in official + personal:
-              k = keys(b)
-              if k & seen:
-                  continue
-              seen.update(k)
-
-              old = attr(b[0], "group-title")
-              g = next((groups[x] for x in sorted(k)
-                        if groups.get(x)), "")
-              if not g:
-                  g = categories.get(
-                      old.lower().split(";")[0],
-                      "France"
-                  )
-
-              if 'group-title="' in b[0]:
-                  b[0] = re.sub(
-                      r'group-title="[^"]*"',
-                      lambda m: 'group-title="' + g + '"',
-                      b[0]
-                  )
+          for variants in clusters.values():
+              # Preferer un flux non signale comme bloque, puis IPTV-org, puis la qualite.
+              b = min(variants, key=lambda x: (x['geo'], x['source'] != 'org', x['test'], plain(x['title']).strip() == 'scifi', -x['quality']))
+              pg = next((group(x['group']) for x in variants if x['source']=='personal' and group(x['group']) not in ('', 'France')), '')
+              og = next((group(x['group']) for x in variants if x['source']=='org' and group(x['group']) not in ('', 'France')), '')
+              g = override(b['title']) or pg or og or group(b['group']) or 'France'
+              lines = list(b['lines'])
+              if 'group-title="' in lines[0]:
+                  lines[0] = re.sub(r'group-title="[^"]*"', lambda m: 'group-title="'+g+'"', lines[0])
               else:
-                  b[0] = b[0].replace(
-                      "#EXTINF:-1",
-                      '#EXTINF:-1 group-title="' + g + '"',
-                      1
-                  )
+                  lines[0] = re.sub(r'^(#EXTINF:[^\s,]+)', lambda m: m[0]+' group-title="'+g+'"', lines[0], count=1)
+              lines = ['#EXTGRP:'+g if l.startswith('#EXTGRP:') else l for l in lines]
+              result.append((g, b['title'], '\n'.join(lines)))
 
-              result.append("\n".join(b))
-
+          order = ['France','Maroc','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre','Éducation','Religion']
+          result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), plain(x[1])))
           header = perso.splitlines()[0]
-          Path("playlist_finale.m3u").write_text(
-              header + "\n" + "\n".join(result) + "\n",
-              encoding="utf-8"
-          )
-
-          print("Nombre de chaines :", len(result))
+          Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
+          print('Chaines finales :', len(result))
+          print('Groupes :', dict(Counter(x[0] for x in result)))
+          print('Variantes retirees :', len(rows)-len(result))
           PY
-
       - name: Publier la playlist
         run: |
           git config user.name "IPTV Auto"
