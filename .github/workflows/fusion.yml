@@ -34,7 +34,7 @@ jobs:
               return ''.join(c for c in s if not unicodedata.combining(c))
 
           def clean(s):
-              return re.sub(r'[^a-z0-9]', '', plain(s))
+              return ''.join(c for c in plain(s) if c.isalnum())
 
           aliases = {
               'scifi': 'syfy',
@@ -54,7 +54,7 @@ jobs:
               m = re.search(r'\b' + re.escape(key) + r'="([^"]*)"', line)
               return m.group(1) if m else ''
 
-          def parse(data, source):
+          def parse(data, source, origin=''):
               out = []
               for b in re.split(r'(?m)(?=^#EXTINF:)', data):
                   if not b.startswith('#EXTINF:'):
@@ -72,11 +72,11 @@ jobs:
                   res = re.search(r'\((\d{3,4})[pi]\)', title, re.I)
                   quality = int(res.group(1)) if res else 0
                   if quality == 1090: quality = 0  # resolution manifestement mal renseignee
-                  out.append(dict(lines=lines, title=title, group=attr(lines[0], 'group-title'), keys=keys, source=source, quality=quality, geo='geo-blocked' in title.lower(), test='test' in title.lower()))
+                  out.append(dict(lines=lines, title=title, group=attr(lines[0], 'group-title'), keys=keys, source=source, origin=origin, quality=quality, geo='geo-blocked' in title.lower(), test='test' in title.lower()))
               return out
 
           categories = {
-              'general': 'France', 'news': 'Actualités', 'news; sports': 'Sport',
+              'general': 'France', 'news': 'Actualités', 'news; sports': 'Sport', 'news;sports': 'Sport',
               'sports': 'Sport', 'sport': 'Sport', 'documentary': 'Documentaires & Culture',
               'documentaires': 'Documentaires & Culture', 'culture': 'Documentaires & Culture',
               'movies': 'Films & Séries', 'series': 'Films & Séries',
@@ -93,6 +93,7 @@ jobs:
               'science': 'Documentaires & Culture', 'legislative': 'Actualités',
               'business': 'Actualités', 'auto': 'Divertissement',
               'outdoor': 'Sport', 'relax': 'Art de vivre', 'cooking': 'Art de vivre',
+              'family': 'Divertissement', 'classic': 'Films & Séries', 'travel': 'Art de vivre',
           }
 
           def group(g):
@@ -109,17 +110,53 @@ jobs:
               if k in {'kto'}: return 'Religion'
               return ''
 
+          def source_group(x):
+              if x['origin'] == 'ma': return 'Maroc'
+              g = group(x['group'])
+              if g and g != 'France': return g
+              return {'fra': 'Francophonie', 'ara': 'Monde arabe'}.get(x['origin'], g)
+
+          def read_source(path, env):
+              if os.environ.get(env):
+                  data = Path(os.environ[env]).read_text(encoding='utf-8-sig')
+              else:
+                  url = 'https://iptv-org.github.io/iptv/' + path
+                  with urllib.request.urlopen(url, timeout=60) as r:
+                      data = r.read().decode('utf-8-sig')
+              if not data.startswith('#EXTM3U'):
+                  raise ValueError('Source invalide : ' + path)
+              return data
+
           perso = Path('chaines_fr_ma_hd.m3u').read_text(encoding='utf-8-sig')
-          if os.environ.get('IPTV_TEST_ORG'):
-              org = Path(os.environ['IPTV_TEST_ORG']).read_text(encoding='utf-8-sig')
-          else:
-              url = 'https://iptv-org.github.io/iptv/countries/fr.m3u'
-              with urllib.request.urlopen(url, timeout=60) as r:
-                  org = r.read().decode('utf-8-sig')
           personal = parse(perso, 'personal')
-          official = parse(org, 'org')
-          if not perso.startswith('#EXTM3U') or not org.startswith('#EXTM3U') or not personal or not official:
+          org = read_source('countries/fr.m3u', 'IPTV_TEST_ORG')
+          official = parse(org, 'org', 'fr')
+          if not perso.startswith('#EXTM3U') or not personal or not official:
               raise ValueError('Une source est vide ou invalide; ancienne playlist conservee.')
+
+          # Les listes de langues se chevauchent avec les listes par pays.
+          # N'ajouter que les flux publics repertoires, classes, non signales
+          # comme geobloques ; limiter les ajouts religieux ou non classes.
+          for origin, path, env in [
+              ('ma', 'countries/ma.m3u', 'IPTV_TEST_MA'),
+              ('fra', 'languages/fra.m3u', 'IPTV_TEST_FRA'),
+              ('ara', 'languages/ara.m3u', 'IPTV_TEST_ARA'),
+          ]:
+              if os.environ.get('IPTV_TEST_ORG') and not os.environ.get(env):
+                  continue
+              extra = parse(read_source(path, env), 'org', origin)
+              if not extra:
+                  raise ValueError('Source vide : ' + path)
+              kept = []
+              for x in extra:
+                  tags = {plain(t).strip() for t in x['group'].split(';')}
+                  if x['geo'] or 'adult' in tags or 'xxx' in tags:
+                      continue
+                  if origin != 'ma' and ('religious' in tags or not group(x['group'])):
+                      continue
+                  kept.append(x)
+              official.extend(kept)
+              print('Source', origin, ':', len(extra), 'entrees,', len(kept), 'retenues avant dedoublonnage')
 
           # Regrouper toutes les variantes reliees par un identifiant, un nom ou une URL.
           rows = official + personal
@@ -142,8 +179,11 @@ jobs:
               # Preferer un flux non signale comme bloque, puis IPTV-org, puis la qualite.
               b = min(variants, key=lambda x: (x['geo'], x['source'] != 'org', x['test'], plain(x['title']).strip() == 'scifi', -x['quality']))
               pg = next((group(x['group']) for x in variants if x['source']=='personal' and group(x['group']) not in ('', 'France')), '')
-              og = next((group(x['group']) for x in variants if x['source']=='org' and group(x['group']) not in ('', 'France')), '')
-              g = override(b['title']) or pg or og or group(b['group']) or 'France'
+              fr_variants = [x for x in variants if x['origin'] == 'fr']
+              relevant = fr_variants or [x for x in variants if x['source'] == 'org']
+              og = next((source_group(x) for x in relevant if source_group(x) not in ('', 'France')), '')
+              g = override(b['title']) or pg or og or ('France' if fr_variants else source_group(b)) or 'France'
+              if g == 'France': g = 'France GitHub'
               lines = list(b['lines'])
               if 'group-title="' in lines[0]:
                   lines[0] = re.sub(r'group-title="[^"]*"', lambda m: 'group-title="'+g+'"', lines[0])
@@ -152,7 +192,7 @@ jobs:
               lines = ['#EXTGRP:'+g if l.startswith('#EXTGRP:') else l for l in lines]
               result.append((g, b['title'], '\n'.join(lines)))
 
-          order = ['France','Maroc','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre','Éducation','Religion']
+          order = ['France GitHub','Maroc','Francophonie','Monde arabe','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre','Éducation','Religion']
           result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), plain(x[1])))
           header = perso.splitlines()[0]
           Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
