@@ -192,6 +192,28 @@ jobs:
           clusters = {}
           for i, b in enumerate(rows): clusters.setdefault(root(i), []).append(b)
 
+          france_priority = ['tf1','france2','france3','canalplus','france5','m6','arte','w9','tmc','tfx','6ter','france4','cstar','rmcstory','t18','novo19','rtl9','tvbreizh','parispremiere','teva','laune','rtldeux','rtlzwe e']
+          france_priority = [clean(x) for x in france_priority]
+          def canonical(title):
+              k = namekey(title)
+              return {'canal':'canalplus','cstar':'cstar','m6hd':'m6','artefrance':'arte'}.get(k,k)
+
+          def harmonise(b, variants, g):
+              k = canonical(b['title'])
+              ids = {attr(x['lines'][0], 'tvg-id').lower().split('@')[0] for x in variants}
+              if k in france_priority or k in {'tf1','m6','canalplus'} or ids & {'tf1.fr','m6.fr','arte.fr','canalplus.fr'}:
+                  return 'France'
+              if k in {'assadissa','kto','nidaealislamradio','tracegospel','evandisgospeltv','miraclechannel','316channel','englishclubtv'}:
+                  return 'Religion' if k != 'englishclubtv' else 'Éducation'
+              if k in {'cnaalgeria','otvlebanon','tv2algeria','alsouriyatv','fujairahtv','omantv','qatartelevision','sharjahtv','afroturktv','mbc4'}:
+                  return 'Monde arabe'
+              if k in {'discoverychannel','rmcdecouverte','chassepeche'}: return 'Documentaires & Culture'
+              if k in {'13emerue','serieclub','syfy','tf1seriesfilms','dubaione'}: return 'Films & Séries'
+              if k in {'plutotvanimego','cbbc','pbskids'}: return 'Enfants & Animation'
+              if k in {'mtvclassics','puissancetv','ritmutv'}: return 'Musique'
+              if k in {'automotolachaine','motorvision','turbo'}: return 'Art de vivre'
+              return g
+
           result = []
           for variants in clusters.values():
               # Preferer un flux non signale comme bloque, puis IPTV-org, puis la qualite.
@@ -201,6 +223,7 @@ jobs:
               relevant = fr_variants or [x for x in variants if x['source'] == 'org']
               og = next((source_group(x) for x in relevant if source_group(x) not in ('', 'France')), '')
               g = override(b['title']) or pg or og or ('France' if fr_variants else source_group(b)) or 'France'
+              g = harmonise(b, variants, g)
               if g == 'Maroc HD': g = 'Maroc'
               if g == 'Francophonie': g = 'France'
               if g in ('Éducation', 'Religion'): continue
@@ -213,7 +236,7 @@ jobs:
               result.append((g, b['title'], '\n'.join(lines)))
 
           order = ['France','Maroc','Monde arabe','Actualités','Documentaires & Culture','Séries turques','Films & Séries','Divertissement','Sport','Enfants & Animation','Musique','Anglais','Art de vivre']
-          result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), plain(x[1])))
+          result.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), plain(x[0]), france_priority.index(canonical(x[1])) if x[0] == 'France' and canonical(x[1]) in france_priority else len(france_priority), plain(x[1])))
           header = perso.splitlines()[0]
           Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
           print('Chaines finales :', len(result))
