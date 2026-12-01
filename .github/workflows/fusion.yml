@@ -86,7 +86,7 @@ jobs:
               'kids': 'Enfants & Animation', 'animation': 'Enfants & Animation',
               'enfants': 'Enfants & Animation', 'education': 'Éducation',
               'lifestyle': 'Art de vivre', 'art de vivre': 'Art de vivre',
-              'religious': 'Religion', 'religion': 'Religion', 'maroc': 'Maroc',
+              'religious': 'Religion', 'religion': 'Religion', 'maroc': 'Maroc', 'monde arabe': 'Monde arabe',
               'anglais': 'Anglais', 'series turques': 'Séries turques',
               'actualites': 'Actualités', 'documentaires & culture': 'Documentaires & Culture',
               'enfants & animation': 'Enfants & Animation',
@@ -205,6 +205,7 @@ jobs:
                   return 'France'
               if k in {'assadissa','kto','nidaealislamradio','tracegospel','evandisgospeltv','miraclechannel','316channel','englishclubtv'}:
                   return 'Religion' if k != 'englishclubtv' else 'Éducation'
+              if 'elfadjrtv.dz' in ids: return 'Monde arabe'
               if k in {'cnaalgeria','otvlebanon','tv2algeria','alsouriyatv','fujairahtv','omantv','qatartelevision','sharjahtv','afroturktv','mbc4'}:
                   return 'Monde arabe'
               if k in {'discoverychannel','rmcdecouverte','chassepeche'}: return 'Documentaires & Culture'
@@ -244,22 +245,7 @@ jobs:
               match = next((x for x in result if canonical(x[1]) == key), None)
               if match:
                   block = re.sub(r'group-title="[^"]*"', 'group-title="Favoris"', match[2], count=1)
-                  block = re.sub(r'(?m)^#EXTGRP:.*
-          Path('playlist_finale.m3u').write_text(header+'\n'+'\n'.join(x[2] for x in result)+'\n', encoding='utf-8')
-          print('Chaines finales :', len(result))
-          print('Groupes :', dict(Counter(x[0] for x in result)))
-          print('Variantes retirees :', len(rows)-len(result)+len(favorites))
-          PY
-      - name: Publier la playlist
-        run: |
-          git config user.name "IPTV Auto"
-          git config user.email "actions@users.noreply.github.com"
-          git add playlist_finale.m3u
-          if ! git diff --cached --quiet; then
-            git commit -m "Mise a jour automatique IPTV"
-            git push
-          fi
-, '#EXTGRP:Favoris', block)
+                  block = re.sub(r'(?m)^#EXTGRP:.*$', '#EXTGRP:Favoris', block)
                   favorites.append(('Favoris', match[1], block))
           print('Favoris :', len(favorites))
           result = favorites + result
