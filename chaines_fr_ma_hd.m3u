@@ -439,3 +439,5 @@ https://outsidetv-oando.amagi.tv/playlist.m3u8
 https://dai2-xumo.fubo.tv/amagi_hls_data_xumo1212A-fubo/CDN/master.m3u8
 #EXTINF:-1 group-title="Sport" tvg-chno="220" tvg-id="CBSSportsGolazoNetwork.us",CBS Sports Golazo Network
 https://proped3fhg87.airspace-cdn.cbsivideo.com/golazo-live-dai/master/golazo-live-dai.m3u8
+#EXTINF:-1 tvg-id="ElFadjrTV.dz" group-title="Monde arabe",Al Fajr TV Algérie (الفجر الجزائرية)
+https://cdn02.hta.dz/abr_htatv/EL_FADJR_TV_DZ/playlist.m3u8
